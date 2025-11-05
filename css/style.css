@@ -1,0 +1,42 @@
+
+:root{--blue:#2b82c5;--bg:#f7f7f7;--card:#fff;--text:#222;--gold:#d4af37}
+*{box-sizing:border-box}
+body{font-family:Arial, sans-serif;background:var(--bg);margin:0;color:var(--text)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.brand{font-weight:700}
+.btn{background:var(--blue);color:#fff;border:none;padding:8px 10px;border-radius:6px;cursor:pointer;margin-left:6px}
+.container{max-width:1100px;margin:18px auto;padding:12px}
+.section{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.04);margin-bottom:12px}
+.hero{direction:rtl;text-align:right}
+.koshian-line{margin-top:10px;color:#444;font-size:14px}
+.search-row{display:flex;gap:8px;margin-top:10px}
+.search-row input{flex:1;padding:8px;border-radius:6px;border:1px solid #ddd}
+.search-row select{padding:8px;border-radius:6px;border:1px solid #ddd}
+.controls-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.card{width:220px;border-radius:8px;overflow:hidden;border:1px solid #e6e6e6;background:#fff;cursor:pointer;transition:transform .15s;display:flex;flex-direction:column}
+.card img{width:100%;height:140px;object-fit:cover;display:block}
+.meta{padding:8px;text-align:right;direction:rtl}
+.meta small{display:block;color:#666;margin-top:6px}
+.card:hover{transform:translateY(-6px)}
+.lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);z-index:9999;padding:16px}
+.lightbox-inner{background:#fff;padding:12px;border-radius:8px;max-width:900px;width:100%;max-height:92%;overflow:auto;text-align:right;direction:rtl}
+.lightbox img{width:100%;height:auto;border-radius:6px}
+.caption{margin-top:8px;color:#222}
+.close{background:#333}
+
+/* Footer */
+.footer{background:#000;color:var(--gold);padding:18px 10px;margin-top:18px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.koshian-logo{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #ffd700, #a67c00 60%);box-shadow:0 0 15px #d4af37, inset 0 0 10px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:default;transition:transform .4s ease, filter .6s ease}
+.koshian-logo::before{content:'KOSHIAN ANCIENT';color:#000;font-weight:700;font-size:11px;letter-spacing:0.4px;text-align:center;padding:8px;z-index:2;transform:translateY(0)}
+.koshian-logo:hover{transform:scale(1.06);filter:brightness(1.08) drop-shadow(0 0 18px #ffd700)}
+
+/* gold shine animation */
+@keyframes gold-shine{0%{box-shadow:0 0 5px #b8860b,inset 0 0 5px rgba(0,0,0,0.5)}50%{box-shadow:0 0 22px #ffd700,inset 0 0 12px rgba(0,0,0,0.6)}100%{box-shadow:0 0 5px #b8860b,inset 0 0 5px rgba(0,0,0,0.5)}}
+.koshian-logo{animation:gold-shine 3s infinite alternate}
+
+/* responsive */
+@media(max-width:640px){.card{width:46%}.koshian-logo{width:70px;height:70px}.koshian-logo::before{font-size:10px}}
+.dark{background:#0f1720;color:#e6eef8}
+.dark .topbar{background:#071020}

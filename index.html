@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AMD Interactive Clinic — Koshian Edition</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+<meta name="theme-color" content="#2b82c5"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">AMD Interactive Clinic</div>
+  <div class="controls">
+    <button id="themeBtn" class="btn" aria-label="Toggle theme">🌙</button>
+    <button id="langBtn" class="btn" aria-label="Toggle language">English</button>
+    <button id="pdfBtn" class="btn" aria-label="Download PDF">📄 PDF</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero section">
+    <h1 id="title">التنكس البقعي المرتبط بالعمر (AMD)</h1>
+    <p id="subtitle">تطبيق تفاعلي تعليمي ثنائي اللغة — تصفح الصور، اقرأ الشروحات، وحمل تقرير PDF.</p>
+    <p class="koshian-line"><strong>KOSHIAN ANCIENT</strong> — Inspired by the Nubian legacy, advancing modern science.<br><em>مستوحى من الإرث النوبي الكوشي، نحو العلم الحديث.</em></p>
+    <div class="search-row">
+      <input id="searchInput" placeholder="ابحث... (Search)" />
+      <select id="filterSelect">
+        <option value="all">الكل / All</option>
+        <option value="normal">العين السليمة / Normal</option>
+        <option value="dry">التنكس الجاف / Dry AMD</option>
+        <option value="wet">التنكس الرطب / Wet AMD</option>
+        <option value="oct">صور OCT / OCT</option>
+        <option value="treatment">العلاج / Treatment</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="section gallery" id="gallerySection">
+    <h2 id="galleryTitle">📸 معرض الشبكية</h2>
+    <div id="controlsRow" class="controls-row">
+      <button class="btn" onclick="showTab('all')">الكل</button>
+      <button class="btn" onclick="showTab('normal')">العين السليمة</button>
+      <button class="btn" onclick="showTab('dry')">التنكس الجاف</button>
+      <button class="btn" onclick="showTab('wet')">التنكس الرطب</button>
+      <button class="btn" onclick="showTab('oct')">صور OCT</button>
+      <button class="btn" onclick="showTab('treatment')">العلاج</button>
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </section>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" aria-hidden="true" onclick="closeLightbox()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button class="btn close" onclick="closeLightbox()">إغلاق</button>
+    <img id="lightboxImg" src="" alt="">
+    <div id="lightboxCaption" class="caption"></div>
+    <div class="source-links"><a id="lightboxSource" href="#" target="_blank">المصدر / Source</a> • <a id="lightboxOpen" href="#" target="_blank">افتح في تبويب جديد</a></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="koshian-logo" role="img" aria-label="Koshian Ancient logo"></div>
+    <div class="rights">
+      <p>© 2025 PROF: Dr. Eldirdiri Fadol Ibrahim Fadol — All rights reserved.<br>Copying or redistribution is prohibited.</p>
+      <p>© ٢٠٢٥ البروفيسور د. الدرديري فضل إبراهيم فضل — جميع الحقوق محفوظة.<br>يحظر النسخ أو إعادة التوزيع.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('js/service-worker.js').then(()=>console.log('SW registered')).catch(e=>console.warn('SW failed', e));
+}
+</script>
+</body>
+</html>
